@@ -6,4 +6,7 @@ load_dotenv()
 GEMINI_API_KEY= os.getenv('GEMINI_API_KEY')
 
 if not GEMINI_API_KEY:
-    raise ValueError("Gemini API Key is missing")
+    raise ValueError(
+        "Gemini API Key is missing"
+        "Please configure your .env file."
+        )
