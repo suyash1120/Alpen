@@ -68,22 +68,6 @@ Alpen separates its user interface from its AI integration.
 - Loads API credentials from environment variables.
 - Keeps sensitive configuration outside the source code.
 
-## 🗺️ Development Roadmap
-
-- [x] Python environment and Gemini API setup
-- [x] Single-turn AI interaction
-- [x] Multi-turn conversation support
-- [x] Conversation history management
-- [x] System instructions
-- [x] Streaming AI responses
-- [x] NiceGUI frontend
-- [x] Gemini and NiceGUI integration
-- [ ] Improved error handling and retry mechanisms
-- [ ] Per-user conversation isolation
-- [ ] Persistent conversation storage
-- [ ] UI and accessibility improvements
-- [ ] Deployment
-
 ## 🔐 Security
 
 - API credentials are stored in `.env`.
