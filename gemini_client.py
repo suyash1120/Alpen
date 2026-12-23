@@ -16,8 +16,67 @@ Follow these rules:
 5. If you don't know something, admit it.
 """
 
+class GeminiChat:
+    def __init__(self):
+        self.history = []
+        self.generation_id = 0
 
-def chat():
+    def reset(self):
+        self.generation_id += 1
+        self.history.clear()
+
+    async def stream_reply(self, user_message: str):
+
+        current_generation = self.generation_id
+        user_content = types.Content(
+            role='user',
+            parts=[types.Part.from_text(text=user_message)]
+        )
+        contents = self.history + [user_content]
+        answer_parts = []
+
+        stream = await client.aio.models.generate_content_stream(
+            model=MODEL_ID,
+            contents=contents,
+            config=types.GenerateContentConfig(
+                system_instruction=SYSTEM_INSTRUCTION
+            )
+        )
+
+        async for chunk in stream:
+
+            if current_generation != self.generation_id:
+                return
+            if chunk.text:
+                answer_parts.append(chunk.text)
+                yield chunk.text
+
+        answer = "".join(answer_parts)
+
+        if not answer:
+            raise RuntimeError("Gemini returned an empty response.")
+
+        if current_generation == self.generation_id:
+            model_content = types.Content(
+                role="model",
+                parts=[types.Part.from_text(text=answer)]
+
+            )
+            self.history.extend([user_content, model_content])
+            max_messages = MAX_HISTORY_TURNS *2
+            if len(self.history)> max_messages:
+                self.history = self.history[-max_messages:]
+
+        
+
+
+
+
+
+
+
+
+'''def chat():
     conversation_history = []
     print("Chatlit is ready!")
     print("Type 'exit' to quit.")
@@ -91,4 +150,4 @@ def chat():
         client.close()
 
 if __name__ == "__main__":
-    chat()
+    chat()'''
