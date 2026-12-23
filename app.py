@@ -1,3 +1,4 @@
+import os
 from nicegui import ui
 from gemini_client import GeminiChat
 
@@ -170,4 +171,9 @@ with ui.column().classes('composer-wrap composer-center items-center gap-3') as 
     disclaimer = ui.label(f'{APP_NAME} can make mistakes. Verify important information.').classes('text-[11px]').style('color: #64748b;')
     disclaimer.set_visibility(False)
 
-ui.run(title=APP_NAME, favicon='alpenlogo1.png')
+ui.run(
+    title=APP_NAME,
+    favicon='🏔️',
+    host='0.0.0.0',
+    port=int(os.environ.get('PORT', 8080)),
+)
