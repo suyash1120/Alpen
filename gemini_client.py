@@ -2,7 +2,7 @@ from google import genai
 from google.genai import types
 from config import GEMINI_API_KEY
 MODEL_ID = "gemini-3.5-flash-lite"
-ASSISTANT_NAME = "Alphen"
+ASSISTANT_NAME = "Alpen"
 client = genai.Client(api_key = GEMINI_API_KEY)
 MAX_HISTORY_TURNS = 5
 SYSTEM_INSTRUCTION = f"""
