@@ -1,87 +1,85 @@
 # Alpen 🏔️
 
-**An AI-powered conversational assistant built with Python, Google Gemini, and NiceGUI.**
+**An AI-powered conversational assistant built with Python, Google Gemini, NiceGUI, and Supabase.**
 
-Alpen is a web-based AI chatbot designed to provide real-time conversational experiences using Google's Gemini API. It features asynchronous response streaming, multi-turn conversation memory, and a clean, modern interface inspired by mountain landscapes.
+Alpen is a web-based AI chat application featuring real-time streaming responses, multi-turn conversation memory, Supabase user authentication, and a clean mountain-inspired interface.
 
 > 🚧 **Status:** In Development
 
 ## ✨ Features
 
-- **AI-powered conversations:** Generate responses using Google's Gemini API.
-- **Real-time streaming:** Display AI responses progressively as they are generated.
-- **Contextual memory:** Maintain conversation context across multiple messages.
-- **Conversation management:** Start a new conversation and reset chat history.
-- **Markdown rendering:** Display formatted text, lists, and code blocks.
-- **Modern UI:** Minimal, responsive interface with a mountain-inspired visual design.
-- **Secure configuration:** Store API credentials in environment variables.
-- **Error handling:** Handle unsuccessful API requests without crashing the application.
+- **AI-powered conversations:** Real-time streaming responses using Google's Gemini API (`google-genai` SDK).
+- **Tuned for accuracy:** Low-temperature generation (`temperature=0.2`, `top_p=0.85`) and strict system instructions to minimize hallucinations and avoid guessing.
+- **Contextual memory:** Retains up to 15 conversation turns (`MAX_HISTORY_TURNS = 15`) per session.
+- **User authentication:** Sign up, log in, session restore, and log out powered by Supabase Auth.
+- **Markdown rendering:** Cleanly displays formatted text, lists, and syntax-highlighted code blocks.
+- **Conversation management:** Start a new chat and reset history anytime without reloading.
+- **Secure configuration:** Loads API keys and secrets from `.env`.
 
 ## 🛠️ Tech Stack
 
 | Technology | Purpose |
 |---|---|
 | Python | Core programming language |
-| Google Gemini API | Large language model |
-| Google Gen AI SDK | Gemini API integration |
-| NiceGUI | Web interface |
+| Google Gemini API (`google-genai`) | Large language model & async streaming |
+| NiceGUI | Web interface & state management |
+| Supabase | Authentication & database persistence |
 | python-dotenv | Environment variable management |
 | Pydantic | Data validation |
-| Git & GitHub | Version control |
 
 ## 📁 Project Structure
 
 ```text
-Alpen/
-│
-├── app.py                # NiceGUI frontend and UI logic
-├── gemini_client.py      # Gemini integration and chat management
-├── config.py             # Environment configuration
-│
-├── .env                  # API credentials (not committed)
-├── .env.example          # Example environment configuration
-├── .gitignore            # Git exclusions
-├── requirements.txt      # Project dependencies
-└── README.md             # Project documentation
+Chatlit/
+├── app.py                  # NiceGUI entry point and routing
+├── auth.py                 # Supabase session restore and sign-out helpers
+├── config.py               # Environment variable loading and validation
+├── supabase_client.py      # Supabase client factory
+├── ai/
+│   ├── conversation.py     # GeminiChat class and multi-turn history
+│   ├── llm.py              # Gemini API streaming client and model config
+│   └── prompts.py          # System instructions and assistant identity
+├── database/
+│   ├── conversations.py    # Conversation CRUD helpers
+│   └── messages.py         # Message persistence helpers
+├── ui/
+│   ├── auth_controller.py  # Login and signup handlers
+│   ├── auth_ui.py          # Authentication screen
+│   ├── chat_ui.py          # Main chat interface
+│   └── theme.py            # Shared CSS and styling
+├── .env.example            # Example environment configuration
+├── requirements.txt        # Project dependencies
+└── README.md               # Project documentation
 ```
 
+## 🚀 Getting Started
 
+1. **Install dependencies:**
+   ```bash
+   pip install -r requirements.txt
+   ```
 
+2. **Configure environment variables:**
+   Copy `.env.example` to `.env` and fill in your credentials:
+   ```env
+   GEMINI_API_KEY=your_gemini_api_key_here
+   SUPABASE_URL=your_supabase_project_url
+   SUPABASE_PUBLISHABLE_KEY=your_supabase_publishable_key
+   ALPEN_STORAGE_SECRET=replace_with_a_random_secret
+   # Optional: override the default model (defaults to gemini-3.5-flash-lite)
+   # GEMINI_MODEL=gemini-3.5-flash-lite
+   ```
 
-## 🧠 How It Works
-
-Alpen separates its user interface from its AI integration.
-
-**Frontend — `app.py`**
-- Handles the NiceGUI interface.
-- Displays user and AI messages.
-- Manages user interactions and chat resets.
-- Updates the interface as responses stream in.
-
-**Backend — `gemini_client.py`**
-- Connects to Google's Gemini API.
-- Maintains conversation history.
-- Handles asynchronous response streaming.
-- Applies system instructions and conversation limits.
-
-**Configuration — `config.py`**
-- Loads API credentials from environment variables.
-- Keeps sensitive configuration outside the source code.
+3. **Run the app:**
+   ```bash
+   python app.py
+   ```
+   Then open `http://localhost:8080` in your browser.
 
 ## 🔐 Security
 
-- API credentials are stored in `.env`.
-- `.env` is excluded through `.gitignore`.
-- Never expose API keys in source code or public repositories.
-- Production deployment will require appropriate session isolation and secret management.
-
-## 🎯 Project Objective
-
-Alpen is a hands-on project focused on learning how to build AI-powered applications, integrate LLM APIs, manage conversational context, implement asynchronous streaming, and develop interactive Python web interfaces.
-
-## 📄 License
-
-License to be determined.
+- Store all API keys and secrets in `.env` (excluded from Git via `.gitignore`).
+- Never commit `.env` or expose credentials in source code.
 
 ---
 

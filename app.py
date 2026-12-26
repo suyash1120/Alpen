@@ -1,7 +1,7 @@
 import os
 from nicegui import app, ui, Client
 
-from gemini_client import GeminiChat
+from ai.conversation import GeminiChat
 from config import ALPEN_STORAGE_SECRET
 from supabase_client import create_supabase_client
 from auth import restore_session, sign_out
